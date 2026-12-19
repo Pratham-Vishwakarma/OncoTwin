@@ -1,0 +1,36 @@
+import { Patient } from '../types/patient';
+
+export const patients: Patient[] = [
+  {
+    patientId: 'OT-001',
+    name: 'Ananya Sharma',
+    age: 52,
+    dateOfBirth: null,
+    sex: 'Female',
+    cancer: 'Breast cancer',
+    stage: 'Stage II',
+    er: 'Positive',
+    pr: 'Positive',
+    her2: 'Negative',
+    status: 'Follow-up',
+    twinEnginePatientId: null,
+    twinSyncStatus: 'pending',
+    updated: '12 Dec 2026',
+  },
+  {
+    patientId: 'OT-002',
+    name: 'Meera Patel',
+    age: 46,
+    dateOfBirth: null,
+    sex: 'Female',
+    cancer: 'Breast cancer',
+    stage: 'Stage I',
+    er: 'Positive',
+    pr: 'Negative',
+    her2: 'Negative',
+    status: 'Active treatment',
+    twinEnginePatientId: null,
+    twinSyncStatus: 'pending',
+    updated: '10 Dec 2026',
+  },
+];

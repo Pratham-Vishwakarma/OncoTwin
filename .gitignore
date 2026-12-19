@@ -1,0 +1,47 @@
+# ===================================
+# Global environment secrets
+# ===================================
+**/.env
+**/.env.*
+!**/.env.example
+
+# ===================================
+# Python
+# ===================================
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.venv/
+**/venv/
+
+# ===================================
+# Node.js
+# ===================================
+**/node_modules/
+**/.next/
+**/out/
+**/build/
+
+# ===================================
+# Database backups - NEVER COMMIT
+# ===================================
+/database_backups/
+**/*.dump
+**/*.backup
+/postgres_globals.sql
+
+# ===================================
+# Logs and temporary files
+# ===================================
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Generated frontend files
+/frontend/next-env.d.ts
+/frontend/*.tsbuildinfo
+# Large local archives
+*.zip

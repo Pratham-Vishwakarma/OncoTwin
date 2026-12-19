@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-manrope: "Manrope", sans-serif;
+
+  --color-bg: #0b1420;
+  --color-bg2: #101d2b;
+  --color-panel: #172737;
+  --color-text: #e7f0f3;
+  --color-muted: #91a6b2;
+  --color-teal: #75caff;
+  --color-teal2: #399fe0;
+  --color-green: #7bd6ad;
+}
+
+:root {
+  color-scheme: dark;
+
+  --bg: #0b1420;
+  --bg2: #101d2b;
+  --panel: rgba(24, 39, 54, .72);
+  --panel-solid: #172737;
+  --line: rgba(166, 198, 211, .12);
+  --text: #e7f0f3;
+  --muted: #91a6b2;
+  --soft: #b8c9d0;
+  --teal: #75caff;
+  --teal2: #399fe0;
+  --green: #7bd6ad;
+  --shadow: 10px 10px 24px rgba(0,0,0,.28),
+            -7px -7px 20px rgba(87,126,145,.055);
+  --inset: inset 4px 4px 10px rgba(0,0,0,.22),
+           inset -3px -3px 9px rgba(97,140,157,.055);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+    margin: 0;
+    background:
+      radial-gradient(
+        ellipse at 78% 4%,
+        rgba(36,132,132,.14),
+        transparent 30%
+      ),
+      radial-gradient(
+        ellipse at 8% 90%,
+        rgba(42,93,125,.12),
+        transparent 35%
+      ),
+      var(--bg);
+    color: var(--text);
+    font-family: "DM Sans", sans-serif;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
