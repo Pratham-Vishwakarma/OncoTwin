@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     POSTGRES_DB: str = "oncotwin_main"
 
     TWIN_ENGINE_URL: str = "http://127.0.0.1:8001"
+    COMPUTATIONAL_ENGINE_URL: str = "http://127.0.0.1:8002"
     FRONTEND_URL: str = "http://localhost:3000"
 
     MAX_UPLOAD_SIZE_MB: int = 50

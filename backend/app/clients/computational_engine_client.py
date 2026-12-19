@@ -5,7 +5,7 @@ from app.config import settings
 
 class ComputationalEngineClient:
     def __init__(self):
-        self.base_url = "http://127.0.0.1:8002"
+        self.base_url = settings.COMPUTATIONAL_ENGINE_URL.rstrip("/")
 
     async def compute_twin(self, twin_id: str):
         async with httpx.AsyncClient(timeout=60.0) as client:

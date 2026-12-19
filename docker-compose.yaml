@@ -1,0 +1,125 @@
+
+services:
+  postgres:
+    image: postgres:19
+    container_name: oncotwin_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?Set POSTGRES_SUPERUSER_PASSWORD in root .env}
+      POSTGRES_DB: postgres
+    ports:
+      - "5431:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - oncotwin_network
+
+  twin-engine:
+    build:
+      context: ./twin_engine
+      dockerfile: backend/DockerFile
+    container_name: oncotwin_twin_engine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${TWIN_DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${TWIN_DB_PASSWORD:?Set TWIN_DB_PASSWORD in root .env}
+      POSTGRES_DB: twin_database
+      DB_HOST: postgres
+      DB_PORT: 5432
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8001:8001"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - oncotwin_network
+
+  computational-engine:
+    build:
+      context: ./twin_engine
+      dockerfile: computational_engine/DockerFile
+    container_name: oncotwin_computational_engine
+    restart: unless-stopped
+    environment:
+      TWIN_ENGINE_URL: http://twin-engine:8001
+    depends_on:
+      twin-engine:
+        condition: service_healthy
+    ports:
+      - "8002:8002"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - oncotwin_network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: DockerFile
+    container_name: oncotwin_backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: oncotwin_main
+      TWIN_ENGINE_URL: http://twin-engine:8001
+      COMPUTATIONAL_ENGINE_URL: http://computational-engine:8002
+      FRONTEND_URL: http://localhost:3000
+    depends_on:
+      postgres:
+        condition: service_healthy
+      twin-engine:
+        condition: service_healthy
+      computational-engine:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - medical_documents:/app/storage/medical_documents
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - oncotwin_network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: DockerFile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+    container_name: oncotwin_frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    networks:
+      - oncotwin_network
+
+volumes:
+  postgres_data:
+  medical_documents:
+
+networks:
+  oncotwin_network:
+    driver: bridge
